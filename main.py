@@ -1,4 +1,4 @@
-
+from visualizaciones import graficar_fuerzas, graficar_campo
 from fuerzas import calcular_fuerzas
 from campo_electrico import calcular_campo
 from validaciones import leer_numero, leer_entero, validar_posiciones
@@ -79,6 +79,7 @@ def mostrar_fuerzas(cargas):
             print("Direccion: izquierda (-X)")
         else:
             print("Direccion: fuerza nula")
+    return fuerzas, neta, indice
 
 
 
@@ -122,9 +123,11 @@ def ingresar_puntos(dimension, cargas):
 
 def mostrar_campos(cargas, puntos):
     print("\n========== CAMPO ELECTRICO ==========")
+    campos = []
 
     for i, punto in enumerate(puntos):
         campo, magnitud = calcular_campo(cargas, punto)
+        campos.append(campo)
 
         print(f"\nPunto {i + 1}: {punto}")
         print(f"Ex: {campo[0]:.8e} N/C")
@@ -133,6 +136,7 @@ def mostrar_campos(cargas, puntos):
             print(f"Ey: {campo[1]:.8e} N/C")
 
         print(f"Magnitud: {magnitud:.8e} N/C")
+    return campos
 
 
 def main():
@@ -150,11 +154,15 @@ def main():
 
     print("\nCargas ingresadas correctamente.")
 
-    mostrar_fuerzas(cargas)
+    fuerzas, neta, indice = mostrar_fuerzas(cargas)
 
     puntos = ingresar_puntos(dimension, cargas)
 
-    mostrar_campos(cargas, puntos)
+    campos = mostrar_campos(cargas, puntos)
+
+    graficar_fuerzas(cargas, indice, fuerzas, neta)
+
+    graficar_campo(cargas, puntos, campos)
 
 
 if __name__ == "__main__":
